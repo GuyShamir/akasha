@@ -7,7 +7,7 @@
 <meta property="og:title" content="AKASHA — ניר שמיר, אוסטאופת D.O.">
 <meta property="og:image" content="assets/nir-hero.jpg">
 <title>AKASHA — ניר שמיר</title>
-<meta name="description" content="AKASHA by Nirsha — ניר שמיר, אוסטאופת D.O. טיפול ידני ושיקום תנועתי במושב ינוב וברמת השרון. קביעת טיפול ב-WhatsApp.">
+<meta name="description" content="AKASHA by Nirsha — ניר שמיר, אוסטאופת D.O. אוסטאופתיה ושיקום תנועתי נשימתי במושב ינוב וברמת השרון. קביעת טיפול ב-WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Assistant:wght@400;600;700&display=swap">
@@ -84,19 +84,57 @@ p{margin:0}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-mark{position:absolute;inset-inline-start:-140px;top:-80px;width:520px;opacity:.06;pointer-events:none;filter:var(--mark-filter)}
 .hero-photo{position:relative;margin:0;justify-self:center;width:100%;max-width:440px}
-.hero-photo img{display:block;width:100%;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.hero-photo img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
 .hero-photo figcaption{position:absolute;inset-inline:16px;bottom:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
 .hero-photo .where{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted)}
 .hero-photo .where b{color:var(--ink)}
-@media (max-width:900px){.hero-photo{order:-1;max-width:360px}}
+@media (max-width:900px){.hero-photo{max-width:360px}}
 .phone{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--tint);border-radius:12px;padding:10px 10px 10px 16px}
 .phone .num{font-family:var(--display);font-size:20px;font-weight:500;direction:ltr;unicode-bidi:isolate;user-select:all;font-variant-numeric:tabular-nums}
 .copy{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 
 /* intro */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
 @media (max-width:800px){.intro{grid-template-columns:minmax(0,1fr)}}
 .intro p{color:var(--muted)}
+
+/* whatsapp green, dark label for contrast */
+.btn--wa{background:#25D366;color:#06281A}
+.btn--wa:hover{background:#1FC05B}
+.nav .btn--wa{color:#06281A}
+.nav .btn--wa:hover{color:#06281A}
+.btn--wa .wa-ic{width:22px;height:22px}
+.nav .btn{white-space:nowrap}
+.hero .wrap{position:relative}
+@media (max-width:480px){.nav .btn{padding:8px 14px}.nav .btn .wa-ic{display:none}.brand small{white-space:nowrap}}
+.hero-sub{font-family:var(--display);font-size:clamp(24px,3.2vw,36px);font-weight:500;line-height:1.25;margin-top:18px}
+.hero-sub span{color:var(--sky)}
+
+section[id]{scroll-margin-top:68px}
+
+/* quote */
+.quote{background:var(--tint);padding-block:clamp(36px,5vw,56px)}
+.quote blockquote{margin:0;font-family:var(--display);font-size:clamp(22px,2.8vw,32px);font-weight:500;line-height:1.4;max-width:30em;text-wrap:balance}
+.quote p{margin-top:12px;color:var(--muted);font-size:16px}
+
+/* clip */
+.clip{margin:0;position:relative}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:960/692;object-fit:cover;border-radius:20px;background:var(--tint)}
+.clip button{position:absolute;inset-inline-end:12px;bottom:12px;min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:rgba(6,20,36,.72);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+
+/* wide contact form */
+.lead{background:var(--band);color:var(--band-fg);padding-block:clamp(40px,5vw,60px)}
+.lead-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:22px}
+.lead-head h2{font-size:clamp(26px,3vw,34px)}
+.lead-head p,.lead-note{color:var(--band-muted)}
+.lead-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:16px;font-weight:600}
+.field input,.field select{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid #8FA6C0;background:#fff;color:#0C1B2E;font:inherit;font-size:17px}
+.field input::placeholder{color:#5F7186}
+.lead :focus-visible{outline-color:#fff}
+.lead-note{margin-top:14px;font-size:15px}
+@media (max-width:900px){.lead-form{grid-template-columns:minmax(0,1fr)}}
 
 /* conditions */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -141,27 +179,20 @@ p{margin:0}
 .price small{font-size:22px;margin-inline-start:4px}
 .card p{color:var(--muted);font-size:16px}
 .card .btn{margin-top:auto}
+.card--wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.card--wide .btn{margin-top:0}
+.incl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.incl li{font-size:16px;padding:6px 14px;border-radius:999px;background:var(--tint)}
 .note{margin-top:24px;color:var(--muted);font-size:16px}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
 @media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
-.portrait{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
+.portrait{width:100%;height:auto;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block}
 .about p{color:var(--muted)}
 .creds{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid var(--line)}
 .creds li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--line)}
 .creds li span{color:var(--muted);font-size:16px}
-
-/* red flags */
-.flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media (max-width:860px){.flags{grid-template-columns:minmax(0,1fr)}}
-.flag{border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);background:var(--surface)}
-.flag--urgent{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
-.flag--urgent h3{color:var(--warn)}
-.flag ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}
-.flag li{font-size:16px}
-.risk{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 28px}
-.risk p{color:var(--muted);font-size:16px}
 
 /* faq */
 .faq{max-width:860px}
@@ -190,7 +221,6 @@ details p{color:var(--muted);padding-bottom:22px;max-width:44em}
 .close{background:var(--navy);color:var(--navy-ink)}
 .close .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px}
 .close p{opacity:.85;font-size:19px;margin-top:10px}
-.close .btn{background:var(--navy-ink);color:var(--navy)}
 
 footer{padding-block:44px 110px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
@@ -217,7 +247,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
       <a href="#services">מחירים</a>
       <a href="#about">אודות</a>
       <a href="#visit">שעות ומיקום</a>
-      <a class="btn btn--primary wa" href="https://wa.me/972545303223">קביעת טיפול</a>
+      <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>קביעת טיפול</a>
     </nav>
   </div>
 </header>
@@ -228,12 +258,13 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
   <img class="hero-mark" src="assets/akasha-mark.png" alt="" aria-hidden="true">
   <div class="wrap">
     <div>
-      <div class="eyebrow">אוסטאופתיה · טיפול ידני · שיקום תנועתי</div>
-      <h1 style="margin-top:18px">לא רק איפה כואב.<br><span>אלא למה.</span></h1>
-      <p class="lede">טיפול אוסטאופתי ושיקום תנועתי שמתחילים בהבנת הגוף שלך: ההיסטוריה, התנועה, העומסים והפיצויים. משם נבנה טיפול שמותאם לך.</p>
+      <div class="eyebrow">אוסטאופתיה · שיקום תנועתי נשימתי</div>
+      <h1 style="margin-top:18px">הגעת למקום הנכון</h1>
+      <p class="hero-sub">לא רק איפה כואב. <span>אלא למה.</span></p>
+      <p class="lede">הכאב נשאר, או חוזר, ועוד לא מצאת מה עוזר? אני מתחיל בהבנת הגוף שלך: ההיסטוריה, התנועה, העומסים והפיצויים. משם נבנה טיפול שמותאם לך.</p>
       <div class="ctas">
-        <a class="btn btn--primary wa" href="https://wa.me/972545303223">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg>
+        <a class="btn btn--wa wa" href="https://wa.me/972545303223">
+          <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           לקביעת טיפול ב-WhatsApp
         </a>
         <a class="btn btn--ghost" href="#process">איך אני עובד</a>
@@ -252,13 +283,40 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
   </div>
 </section>
 
+<section class="quote">
+  <div class="wrap">
+    <blockquote>״למצוא בריאות, זו צריכה להיות המטרה של הרופא. מחלה כל אחד יכול למצוא.״</blockquote>
+    <p>ד״ר אנדרו טיילור סטיל, מייסד האוסטאופתיה, 1899</p>
+  </div>
+</section>
+
 <section class="band band--surface">
   <div class="wrap intro">
-    <h2>הכאב הוא חלק מהסיפור. לא בהכרח כל הסיפור.</h2>
     <div class="stack">
+      <h2>הכאב הוא חלק מהסיפור. לא בהכרח כל הסיפור.</h2>
       <p>המקום שבו מורגש הכאב לא תמיד מסביר לבדו למה הוא נוצר. הגוף מסתגל לעומסים, לפציעות ולשינויים, ולפעמים ההסתגלות הזו יוצרת לאורך זמן פיצוי ועומס במקומות אחרים.</p>
       <p>לכן הטיפול מתחיל בשאלות: מה הגוף עבר, אילו פציעות ועומסים היו, ואילו אזורים או מערכות נוספים עשויים להיות קשורים. רק אחרי זה נבנה כיוון טיפול.</p>
     </div>
+    <figure class="clip">
+      <video id="clip" src="assets/nir-breath.mp4" poster="assets/nir-breath-poster.jpg" width="960" height="692" autoplay muted loop playsinline preload="metadata" aria-label="ניר שמיר מדגים תרגול נשימה בישיבה"></video>
+      <button type="button" id="clip-btn">עצירה</button>
+    </figure>
+  </div>
+</section>
+
+<section class="lead" id="contact">
+  <div class="wrap">
+    <div class="lead-head">
+      <h2>ספר לי מה מפריע לך</h2>
+      <p>אחזור אליך ונראה יחד מה הצעד הראשון.</p>
+    </div>
+    <form class="lead-form" id="lead-form">
+      <div class="field"><label for="lf-name">שם</label><input id="lf-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="lf-what">מה מפריע לך?</label><input id="lf-what" name="what" type="text" placeholder="למשל: גב תחתון, כבר חצי שנה" required></div>
+      <div class="field"><label for="lf-where">איפה נוח להיפגש?</label><select id="lf-where" name="where"><option>מושב ינוב</option><option>רמת השרון</option><option>לא משנה לי</option></select></div>
+      <button class="btn btn--wa" type="submit"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>שליחה ב-WhatsApp</button>
+    </form>
+    <p class="lead-note">בלחיצה נפתחת הודעה מוכנה ב-WhatsApp, ורק נשאר לשלוח.</p>
   </div>
 </section>
 
@@ -291,7 +349,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
   <div class="wrap">
     <div class="eyebrow">הגישה</div>
     <div class="chain" aria-label="מבנה, תנועה, תפקוד"><span>מבנה</span><i aria-hidden="true">←</i><span>תנועה</span><i aria-hidden="true">←</i><span>תפקוד</span></div>
-    <p class="lede">המטרה היא לא לבחור בין טיפול ידני לבין תנועה, אלא להבין מה הגוף צריך עכשיו ומה הוא יצטרך בהמשך.</p>
+    <p class="lede">המטרה היא לא לבחור בין טיפול לבין תנועה, אלא להבין מה הגוף צריך עכשיו ומה הוא יצטרך בהמשך.</p>
     <div class="pillars">
       <div class="pillar"><h3>להסתכל מעבר למקום שכואב</h3><p>כאב הוא נקודת פתיחה לחקירה, לא בהכרח כל הסיפור.</p></div>
       <div class="pillar"><h3>להבין את הגוף לפני שמטפלים בו</h3><p>תשאול, בדיקה והבנת ההיסטוריה שלך הם חלק מרכזי בתהליך.</p></div>
@@ -309,7 +367,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
     <ol class="steps">
       <li class="step"><h3>תשאול והיסטוריה</h3><p>מתי זה התחיל, מה קרה לפני, פציעות קודמות, עומסים, פעילות גופנית והרגלים.</p></li>
       <li class="step"><h3>בדיקה ותנועה</h3><p>טווחי תנועה, תגובות הגוף, טסטים רלוונטיים ודפוסים שעשויים להיות קשורים לתלונה.</p></li>
-      <li class="step"><h3>טיפול ידני</h3><p>עבודה על רקמות ועל פאשיה, הנעות מפרקים, מניפולציות וטכניקות אוסטאופתיות עדינות.</p></li>
+      <li class="step"><h3>שיקום תנועתי נשימתי</h3><p>עבודה על רקמות ועל פאשיה, הנעות מפרקים, מניפולציות וטכניקות אוסטאופתיות עדינות, יחד עם עבודה על הנשימה.</p></li>
       <li class="step"><h3>תנועה ושיקום</h3><p>תרגול, בניית עומס, שיפור טכניקה וחזרה לפעילות ולאימון, כשיש בזה צורך.</p></li>
     </ol>
     <p class="consent">הטיפול נעשה בהסכמה מלאה. בכל רגע אפשר לשאול, לעצור, או לבקש שלא להשתמש בטכניקה מסוימת או שלא לטפל באזור מסוים.</p>
@@ -323,20 +381,27 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
       <article class="card card--main">
         <div class="meta"><h3>טיפול ראשון</h3><span class="dur">כ־70 דקות</span></div>
         <div class="price">450<small>₪</small></div>
-        <p>תשאול מקיף, מעבר על ההיסטוריה הרפואית והתנועתית, בדיקה גופנית וטיפול ידני מותאם. בסוף: הסבר על מה שמצאנו והכוונה להמשך.</p>
-        <a class="btn btn--primary wa" href="https://wa.me/972545303223">לקביעת טיפול ראשון</a>
+        <p>תשאול מקיף, מעבר על ההיסטוריה הרפואית והתנועתית, בדיקה גופנית ושיקום תנועתי נשימתי מותאם. בסוף: הסבר על מה שמצאנו והכוונה להמשך.</p>
+        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת טיפול ראשון</a>
       </article>
       <article class="card">
         <div class="meta"><h3>טיפול המשך</h3><span class="dur">כ־50 דקות</span></div>
         <div class="price">400<small>₪</small></div>
         <p>בודקים איך הגוף הגיב, מה השתנה ומה עדיין דורש התייחסות, וממשיכים בטיפול, עם שיקום ותנועה לפי הצורך.</p>
-        <a class="btn btn--ghost wa" href="https://wa.me/972545303223">לקביעת טיפול המשך</a>
+        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת טיפול המשך</a>
       </article>
       <article class="card">
         <div class="meta"><h3>אימון תנועה</h3><span class="dur">כשעה</span></div>
-        <div class="price">330<small>₪</small></div>
+        <div class="price">400<small>₪</small></div>
         <p>עוברים יחד על התרגילים, מדייקים טכניקה ומתאימים עומס ורמת קושי, כדי שתוכל להמשיך לתרגל לבד. אפשר לקבוע גם בלי טיפול קודם.</p>
-        <a class="btn btn--ghost wa" href="https://wa.me/972545303223">לקביעת אימון</a>
+        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת אימון</a>
+      </article>
+      <article class="card card--wide">
+        <div class="stack">
+          <h3>ליווי תנועתי הוליסטי</h3>
+          <ul class="incl"><li>תנועה</li><li>תוכניות אימון</li><li>מפגש 1:1</li><li>המשך מעקב</li></ul>
+        </div>
+        <a class="btn btn--wa wa" href="https://wa.me/972545303223" data-msg="היי ניר, אשמח לקבוע שיחת היכרות על ליווי תנועתי הוליסטי"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת שיחת היכרות</a>
       </article>
     </div>
     <p class="note">לטיפול הראשון כדאי להביא בגדים נוחים וקצרים, וצילומים אורתופדיים, בדיקות דם או מסמכים רפואיים שקשורים למצב.</p>
@@ -358,40 +423,6 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
         <li><b>Fascial Manipulation</b><span>שיטת Stecco</span></li>
         <li><b>Kinesio Taping</b></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="band band--surface" id="safety">
-  <div class="wrap">
-    <div class="head">
-      <h2>מתי לפנות קודם לרופא</h2>
-      <p class="lede">חלק מהמצבים דורשים בירור רפואי לפני טיפול ידני. אם אחד מהסימנים הבאים מתאים לך, אל תחכה לתור אצלי.</p>
-    </div>
-    <div class="flags">
-      <div class="flag flag--urgent">
-        <h3>פנייה מיידית למיון או למד"א 101</h3>
-        <ul>
-          <li>אובדן שליטה על שתן או צואה, או חוסר תחושה באזור המפשעה והישבן, במיוחד יחד עם כאב גב.</li>
-          <li>חולשה ברגליים שהולכת ומחמירה.</li>
-          <li>נפיחות פתאומית ברגל או ביד אחת, עם כאב, חום מקומי או אדמומיות (חשד לקריש דם, DVT).</li>
-          <li>קוצר נשימה פתאומי, כאב בחזה או שיעול דמי.</li>
-        </ul>
-      </div>
-      <div class="flag">
-        <h3>בירור אצל רופא לפני טיפול</h3>
-        <ul>
-          <li>ירידה מהירה במשקל בלי הסבר.</li>
-          <li>חום, צמרמורות או הזעות לילה שמופיעים יחד עם הכאב.</li>
-          <li>היסטוריה של סרטן, וכאב חדש בגב או בעצמות.</li>
-          <li>כאב קבוע שלא משתנה עם תנועה, מנוחה או שינוי תנוחה, או כאב לילי שמעיר משינה.</li>
-          <li>כאב שמחמיר בהתמדה, או כאב גב חדש אחרי גיל 50 בלי סיבה ברורה.</li>
-          <li>כאב אחרי חבלה משמעותית, כמו נפילה או תאונה.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="risk">
-      <p><b style="color:var(--ink)">גורמי סיכון לקריש דם (DVT):</b> ניתוח או אשפוז לאחרונה, טיסה או נסיעה ארוכה, קיבוע בגבס או שכיבה ממושכת, הריון והתקופה שאחרי לידה, גלולות או טיפול הורמונלי, עישון, השמנה, מחלה ממארת, וקריש דם בעבר או במשפחה. אם יש לך אחד מהם ונפיחות חד־צדדית בגפה, פנה לבדיקה רפואית.</p>
     </div>
   </div>
 </section>
@@ -433,7 +464,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
       <div style="overflow-x:auto">
         <table class="hours" aria-label="שעות פעילות">
           <tbody>
-            <tr data-day="0"><td>ראשון</td><td>11:00–17:00</td></tr>
+            <tr data-day="0"><td>ראשון</td><td>11:00–19:00</td></tr>
             <tr data-day="1"><td>שני</td><td>9:30–17:30</td></tr>
             <tr data-day="2" class="closed"><td>שלישי</td><td>סגור</td></tr>
             <tr data-day="3"><td>רביעי</td><td>9:30–19:00</td></tr>
@@ -445,7 +476,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
       </div>
       <div class="places">
         <div class="place"><b>מושב ינוב</b><span>הקליניקה המרכזית. הקליניקה נגישה.</span></div>
-        <div class="place"><b>רמת השרון</b><span>זמינות מוגבלת, בתיאום מראש. הנגישות במקום מוגבלת, כדאי לברר לפני ההגעה.</span></div>
+        <div class="place"><b>רמת השרון</b><span>זמינות מוגבלת, בתיאום מראש. הנגישות במקום מוגבלת.</span></div>
         <div class="place"><b>קביעת תור</b><span>ב-WhatsApp, במספר <span style="direction:ltr;unicode-bidi:isolate;color:var(--ink);font-weight:700">054-530-3223</span></span></div>
       </div>
     </div>
@@ -456,9 +487,9 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
   <div class="wrap">
     <div>
       <h2>רוצה להבין מה קורה בגוף שלך?</h2>
-      <p>נתחיל בתשאול ובבדיקה, ונבנה כיוון טיפול שמתאים לך.</p>
+      <p>הודעה אחת, כמה מילים על מה שמפריע לך, ומשם נמשיך יחד.</p>
     </div>
-    <a class="btn wa" href="https://wa.me/972545303223">לקביעת טיפול ב-WhatsApp</a>
+    <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת טיפול ב-WhatsApp</a>
   </div>
 </section>
 
@@ -471,8 +502,8 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
   </div>
 </footer>
 
-<a class="btn btn--primary float wa" href="https://wa.me/972545303223" aria-label="קביעת טיפול ב-WhatsApp">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6z"/></svg>
+<a class="btn btn--wa float wa" href="https://wa.me/972545303223" aria-label="קביעת טיפול ב-WhatsApp">
+  <svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   WhatsApp
 </a>
 
@@ -480,8 +511,21 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
 
 <script>
 (function(){
-  var msg = encodeURIComponent('היי ניר, אשמח לקבוע טיפול');
-  document.querySelectorAll('a.wa').forEach(function(a){ a.href = 'https://wa.me/972545303223?text=' + msg; });
+  var WA = 'https://wa.me/972545303223?text=';
+  document.querySelectorAll('a.wa').forEach(function(a){ a.href = WA + encodeURIComponent(a.dataset.msg || 'היי ניר, אשמח לקבוע טיפול'); });
+
+  document.getElementById('lead-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target.elements;
+    var text = 'היי ניר, אני ' + f.name.value.trim() + '.\nמה מפריע לי: ' + f.what.value.trim() + '\nאיפה נוח לי: ' + f.where.value;
+    window.open(WA + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  var clip = document.getElementById('clip'), cb = document.getElementById('clip-btn');
+  var sync = function(){ cb.textContent = clip.paused ? 'הפעלה' : 'עצירה'; };
+  clip.addEventListener('play', sync); clip.addEventListener('pause', sync);
+  cb.addEventListener('click', function(){ if (clip.paused) { clip.play(); } else { clip.pause(); } });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { clip.removeAttribute('autoplay'); clip.pause(); }
 
   var day = new Date().getDay();
   var row = document.querySelector('.hours tr[data-day="' + day + '"]');
