@@ -106,10 +106,9 @@ p{margin:0}
 
 section[id]{scroll-margin-top:68px}
 
-/* clip */
-.clip{margin:0;position:relative}
-.clip video{display:block;width:100%;height:auto;aspect-ratio:960/692;object-fit:cover;border-radius:20px;background:var(--tint)}
-.clip button{position:absolute;inset-inline-end:12px;bottom:12px;min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:rgba(6,20,36,.72);color:#fff;font:inherit;font-size:15px;cursor:pointer}
+/* placeholder until Nir sends a photo or a clip */
+.media-todo{display:grid;place-items:center;aspect-ratio:16/10;padding:24px;border:2px dashed var(--sky);border-radius:20px;background:var(--tint);text-align:center}
+.intro .media-todo p{font-family:var(--display);font-size:clamp(20px,2.2vw,26px);font-weight:500;line-height:1.4;color:var(--ink);max-width:15em;text-wrap:balance}
 
 /* wide contact form */
 .lead{background:var(--band);color:var(--band-fg);padding-block:clamp(40px,5vw,60px)}
@@ -156,21 +155,26 @@ section[id]{scroll-margin-top:68px}
 .step p{color:var(--muted);font-size:16px}
 .consent{margin-top:24px;color:var(--muted);font-size:16px}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
-.card{border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
-.card--main{border:1.5px solid var(--navy)}
-.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.card .dur{color:var(--muted);font-size:15px}
-.price{font-family:var(--display);font-size:46px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
-.price small{font-size:22px;margin-inline-start:4px}
-.card p{color:var(--muted);font-size:16px}
-.card .btn{margin-top:auto}
-.card--wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.card--wide .btn{margin-top:0}
-.incl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.incl li{font-size:16px;padding:6px 14px;border-radius:999px;background:var(--tint)}
+/* services: a price list you tick, with the contact form beside it */
+.order{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.order{grid-template-columns:minmax(0,1fr)}}
+.opts{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.opts legend{padding:0;margin-bottom:14px;color:var(--muted)}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt:hover{border-color:var(--sky)}
+.opt:has(input:checked){border-color:var(--navy);background:var(--tint)}
+.opt:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.opt input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--navy);outline:none}
+.opt b{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.35}
+.opt .dur{color:var(--muted);font-size:15px;margin-inline-start:10px;white-space:nowrap}
+.opt .cost{font-family:var(--display);font-size:26px;font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt .desc{grid-column:2/-1;color:var(--muted);font-size:16px}
+@media (max-width:560px){.opt{padding:16px;column-gap:12px}.opt .dur{display:block;margin-inline-start:0}}
+.order-side{background:var(--band);color:var(--band-fg);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;position:sticky;top:92px}
+@media (max-width:900px){.order-side{position:static;padding:24px 20px}}
+.order-side .btn{width:100%}
+.order-side :focus-visible{outline-color:#fff}
+.order-err{color:#FFC9BF;font-weight:600}
 .note{margin-top:24px;color:var(--muted);font-size:16px}
 
 /* about */
@@ -279,10 +283,7 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
       <p>המקום שבו מורגש הכאב לא תמיד מסביר לבדו למה הוא נוצר. הגוף מסתגל לעומסים, לפציעות ולשינויים, ולפעמים ההסתגלות הזו יוצרת לאורך זמן פיצוי ועומס במקומות אחרים.</p>
       <p>לכן הטיפול מתחיל בשאלות: מה הגוף עבר, אילו פציעות ועומסים היו, ואילו אזורים או מערכות נוספים עשויים להיות קשורים. רק אחרי זה נבנה כיוון טיפול.</p>
     </div>
-    <figure class="clip">
-      <video id="clip" src="assets/nir-breath.mp4" poster="assets/nir-breath-poster.jpg" width="960" height="692" autoplay muted loop playsinline preload="metadata" aria-label="ניר שמיר מדגים תרגול נשימה בישיבה"></video>
-      <button type="button" id="clip-btn">עצירה</button>
-    </figure>
+    <div class="media-todo"><p>ניר, שלח תמונה או סרטון מתאימים לכאן</p></div>
   </div>
 </section>
 
@@ -358,33 +359,23 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
 <section class="band band--surface" id="services">
   <div class="wrap">
     <div class="head"><h2>שירותים ומחירים</h2></div>
-    <div class="svc">
-      <article class="card card--main">
-        <div class="meta"><h3>טיפול ראשון</h3><span class="dur">כ־70 דקות</span></div>
-        <div class="price">450<small>₪</small></div>
-        <p>תשאול מקיף, מעבר על ההיסטוריה הרפואית והתנועתית, בדיקה גופנית ושיקום תנועתי נשימתי מותאם. בסוף: הסבר על מה שמצאנו והכוונה להמשך.</p>
-        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת טיפול ראשון</a>
-      </article>
-      <article class="card">
-        <div class="meta"><h3>טיפול המשך</h3><span class="dur">כ־50 דקות</span></div>
-        <div class="price">400<small>₪</small></div>
-        <p>בודקים איך הגוף הגיב, מה השתנה ומה עדיין דורש התייחסות, וממשיכים בטיפול, עם שיקום ותנועה לפי הצורך.</p>
-        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת טיפול המשך</a>
-      </article>
-      <article class="card">
-        <div class="meta"><h3>אימון תנועה</h3><span class="dur">כשעה</span></div>
-        <div class="price">400<small>₪</small></div>
-        <p>עוברים יחד על התרגילים, מדייקים טכניקה ומתאימים עומס ורמת קושי, כדי שתוכל להמשיך לתרגל לבד. אפשר לקבוע גם בלי טיפול קודם.</p>
-        <a class="btn btn--wa wa" href="https://wa.me/972545303223"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת אימון</a>
-      </article>
-      <article class="card card--wide">
-        <div class="stack">
-          <h3>ליווי תנועתי הוליסטי</h3>
-          <ul class="incl"><li>תנועה</li><li>תוכניות אימון</li><li>מפגש 1:1</li><li>המשך מעקב</li></ul>
-        </div>
-        <a class="btn btn--wa wa" href="https://wa.me/972545303223" data-msg="היי ניר, אשמח לקבוע שיחת היכרות על ליווי תנועתי הוליסטי"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>לקביעת שיחת היכרות</a>
-      </article>
-    </div>
+    <form class="order" id="order-form">
+      <fieldset class="opts">
+        <legend>מסמנים מה מעניין אותך. אפשר יותר מאחד.</legend>
+          <label class="opt"><input type="checkbox" name="svc" value="טיפול ראשון"><span><b>טיפול ראשון</b><span class="dur">כ־70 דקות</span></span><span class="cost">450 ₪</span><span class="desc">תשאול מקיף, מעבר על ההיסטוריה הרפואית והתנועתית, בדיקה גופנית ושיקום תנועתי נשימתי מותאם. בסוף: הסבר על מה שמצאנו והכוונה להמשך.</span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="טיפול המשך"><span><b>טיפול המשך</b><span class="dur">כ־50 דקות</span></span><span class="cost">400 ₪</span><span class="desc">בודקים איך הגוף הגיב, מה השתנה ומה עדיין דורש התייחסות, וממשיכים בטיפול, עם שיקום ותנועה לפי הצורך.</span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="אימון תנועה"><span><b>אימון תנועה</b><span class="dur">כשעה</span></span><span class="cost">400 ₪</span><span class="desc">עוברים יחד על התרגילים, מדייקים טכניקה ומתאימים עומס ורמת קושי, כדי שתוכל להמשיך לתרגל לבד. אפשר לקבוע גם בלי טיפול קודם.</span></label>
+          <label class="opt"><input type="checkbox" name="svc" value="ליווי תנועתי הוליסטי"><span><b>ליווי תנועתי הוליסטי</b></span><span></span><span class="desc">תנועה · תוכניות אימון · מפגש 1:1 · המשך מעקב</span></label>
+      </fieldset>
+      <div class="order-side">
+        <h3>השארת פרטים לניר</h3>
+        <div class="field"><label for="of-name">שם</label><input id="of-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="of-where">איפה נוח להיפגש?</label><select id="of-where" name="where"><option>מושב ינוב</option><option>רמת השרון</option><option>לא משנה לי</option></select></div>
+        <div class="field"><label for="of-more">משהו שכדאי לי לדעת? (לא חובה)</label><input id="of-more" name="more" type="text"></div>
+        <p class="order-err" id="order-err" role="alert" hidden>צריך לסמן לפחות שירות אחד.</p>
+        <button class="btn btn--wa" type="submit"><svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>שליחה ב-WhatsApp</button>
+      </div>
+    </form>
     <p class="note">לטיפול הראשון כדאי להביא בגדים נוחים וקצרים, וצילומים אורתופדיים, בדיקות דם או מסמכים רפואיים שקשורים למצב.</p>
   </div>
 </section>
@@ -503,11 +494,17 @@ footer img{width:130px;height:auto;filter:var(--mark-filter)}
     window.open(WA + encodeURIComponent(text), '_blank', 'noopener');
   });
 
-  var clip = document.getElementById('clip'), cb = document.getElementById('clip-btn');
-  var sync = function(){ cb.textContent = clip.paused ? 'הפעלה' : 'עצירה'; };
-  clip.addEventListener('play', sync); clip.addEventListener('pause', sync);
-  cb.addEventListener('click', function(){ if (clip.paused) { clip.play(); } else { clip.pause(); } });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { clip.removeAttribute('autoplay'); clip.pause(); }
+  var order = document.getElementById('order-form'), err = document.getElementById('order-err');
+  order.addEventListener('change', function(){ if (order.querySelector('input[name=svc]:checked')) { err.hidden = true; } });
+  order.addEventListener('submit', function(e){
+    e.preventDefault();
+    var picked = Array.prototype.map.call(order.querySelectorAll('input[name=svc]:checked'), function(x){ return x.value; });
+    if (!picked.length) { err.hidden = false; return; }
+    var f = order.elements, more = f.more.value.trim();
+    var text = 'היי ניר, אני ' + f.name.value.trim() + '.\nמעניין אותי: ' + picked.join(', ') + '\nאיפה נוח לי: ' + f.where.value;
+    if (more) { text += '\nכדאי לדעת: ' + more; }
+    window.open(WA + encodeURIComponent(text), '_blank', 'noopener');
+  });
 
   var day = new Date().getDay();
   var row = document.querySelector('.hours tr[data-day="' + day + '"]');
